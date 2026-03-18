@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NADRA Waiting Room</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+<div class="bg-white shadow-lg rounded-2xl p-8 w-96 text-center border-t-8 border-green-800">
+
+    <!-- Heading -->
+    <h1 class="text-2xl font-bold text-green-900 mb-4">
+        NADRA Waiting Room
+    </h1>
+
+    <!-- Queue Number -->
+    <h2 id="queueNumber" class="text-xl font-semibold text-gray-700 mb-6">
+        Your Queue Number: 15
+    </h2>
+
+    <!-- Security Check Box -->
+    <div class="bg-gray-200 p-4 rounded-lg">
+        <h3 class="font-bold text-green-800 mb-2">Security Check</h3>
+        <p id="browserInfo" class="text-gray-700"></p>
+        <p id="osInfo" class="text-gray-700"></p>
+        <p id="deviceInfo" class="text-gray-700"></p>
+    </div>
+
+</div>
+
+<script>
+    // Queue Logic
+    let queue = 15;
+    let queueDisplay = document.getElementById("queueNumber");
+
+    let interval = setInterval(() => {
+        queue--;
+        queueDisplay.innerText = "Your Queue Number: " + queue;
+
+        if (queue === 0) {
+            clearInterval(interval); // STOP interval
+            window.location.href = "https://www.google.com/search?q=google.com"; // Redirect
+        }
+    }, 2000); // every 2 seconds
+
+    // Navigator Info
+    let browser = "Unknown Browser";
+    let os = "Unknown OS";
+    let device = "Desktop";
+
+    let userAgent = navigator.userAgent.toLowerCase();
+
+    // Detect Browser
+    if (userAgent.includes("chrome")) browser = "Chrome";
+    else if (userAgent.includes("firefox")) browser = "Firefox";
+
+    // Detect OS
+    if (userAgent.includes("windows")) os = "Windows";
+    else if (userAgent.includes("android")) os = "Android";
+    else if (userAgent.includes("iphone")) os = "iOS";
+
+    // Detect Device
+    if (/mobile/i.test(userAgent)) device = "Mobile";
+
+    document.getElementById("browserInfo").innerText = "Browser: " + browser;
+    document.getElementById("osInfo").innerText = "OS: " + os;
+    document.getElementById("deviceInfo").innerText = "Device: " + device;
+
+    // Timeout Alert after 10 seconds
+    setTimeout(() => {
+        alert("Session Expiring Soon: Please keep this tab open.");
+    }, 10000);
+
+</script>
+
+</body>
+</html>
